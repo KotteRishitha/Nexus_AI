@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Nexus AI{% endblock %}
+
+{% block body %}
+<div class="chat-layout">
+    <!-- Sidebar -->
+    <aside class="chat-sidebar" id="chatSidebar">
+        <div class="sidebar-header">
+            <a href="/" class="sidebar-brand">
+                <i class="fa-solid fa-hexagon-nodes"></i>
+                <span>Nexus<strong>AI</strong></span>
+            </a>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <a href="/" class="sidebar-nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="/chat/" class="sidebar-nav-item">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>Chat</span>
+            </a>
+            <a href="/dashboard/" class="sidebar-nav-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar-sm">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <span>Career Explorer</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Dashboard Main -->
+    <main class="chat-main" id="chatMain">
+        <header class="chat-header">
+            <button class="mobile-sidebar-btn" id="mobileSidebarBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="chat-header-info">
+                <i class="fa-solid fa-chart-pie me-2" style="color:#a78bfa"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="header-actions">
+                <a href="/chat/" class="btn btn-nexus-primary btn-sm">
+                    <i class="fa-solid fa-plus me-1"></i>New Chat
+                </a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Stats Cards -->
+            <div class="dashboard-section">
+                <h5 class="dash-section-title">
+                    <i class="fa-solid fa-bolt me-2" style="color:#a78bfa"></i>Overview
+                </h5>
+                <div class="row g-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon cyan">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="totalSessions">—</span>
+                                <span class="stat-label">Total Sessions</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="fa-solid fa-message"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="totalMessages">—</span>
+                                <span class="stat-label">Total Messages</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="userMessages">—</span>
+                                <span class="stat-label">Your Questions</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="aiMessages">—</span>
+                                <span class="stat-label">AI Responses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Chats -->
+            <div class="dashboard-section">
+                <h5 class="dash-section-title">
+                    <i class="fa-solid fa-clock-rotate-left me-2" style="color:#a78bfa"></i>Recent Conversations
+                </h5>
+                <div class="recent-chats-list" id="recentChatsList">
+                    <div class="loading-spinner-sm">
+                        <div class="spinner-border" role="status"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Topics -->
+            <div class="dashboard-section">
+                <h5 class="dash-section-title">
+                    <i class="fa-solid fa-compass me-2" style="color:#a78bfa"></i>Explore Career Topics
+                </h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a href="/chat/" class="topic-card" onclick="setTopic('Data Science & Machine Learning career path')">
+                            <div class="topic-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6)">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div>
+                                <h6>Data Science & ML</h6>
+                                <p>Roadmaps, skills, and top tools</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/chat/" class="topic-card" onclick="setTopic('Web Development full stack career guide')">
+                            <div class="topic-icon" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa)">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h6>Web Development</h6>
+                                <p>Frontend, backend & full-stack</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/chat/" class="topic-card" onclick="setTopic('Cloud computing career certifications AWS GCP Azure')">
+                            <div class="topic-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444)">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                            <div>
+                                <h6>Cloud Computing</h6>
+                                <p>AWS, GCP, Azure careers</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/chat/" class="topic-card" onclick="setTopic('Cybersecurity career path and certifications')">
+                            <div class="topic-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4)">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h6>Cybersecurity</h6>
+                                <p>Security analyst & ethical hacking</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/chat/" class="topic-card" onclick="setTopic('DevOps engineer career skills and tools')">
+                            <div class="topic-icon" style="background: linear-gradient(135deg, #f97316, #fbbf24)">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div>
+                                <h6>DevOps & SRE</h6>
+                                <p>CI/CD, containers, Kubernetes</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/chat/" class="topic-card" onclick="setTopic('Product management career path and skills')">
+                            <div class="topic-icon" style="background: linear-gradient(135deg, #ec4899, #8b5cf6)">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </div>
+                            <div>
+                                <h6>Product Management</h6>
+                                <p>PM skills, tools & roadmaps</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+async function loadDashboardStats() {
+    try {
+        const res = await fetch('/dashboard/api/stats');
+        const data = await res.json();
+        if (data.success) {
+            const { stats } = data;
+            document.getElementById('totalSessions').textContent = stats.total_sessions;
+            document.getElementById('totalMessages').textContent = stats.total_messages;
+            document.getElementById('userMessages').textContent = stats.user_messages;
+            document.getElementById('aiMessages').textContent = stats.ai_messages;
+
+            const list = document.getElementById('recentChatsList');
+            if (stats.recent_sessions.length === 0) {
+                list.innerHTML = '<div class="no-recent">No conversations yet. <a href="/chat/">Start chatting!</a></div>';
+            } else {
+                list.innerHTML = stats.recent_sessions.map(s => `
+                    <a href="/chat/" class="recent-chat-item">
+                        <div class="recent-chat-icon"><i class="fa-regular fa-message"></i></div>
+                        <div class="recent-chat-info">
+                            <span class="recent-chat-title">${s.title}</span>
+                            <span class="recent-chat-meta">${s.message_count} messages · ${s.created_at}</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right recent-chat-arrow"></i>
+                    </a>
+                `).join('');
+            }
+        }
+    } catch (e) {
+        console.error('Error loading stats:', e);
+    }
+}
+
+function setTopic(topic) {
+    sessionStorage.setItem('nexus_topic', topic);
+}
+
+// Mobile sidebar toggle
+document.getElementById('mobileSidebarBtn').addEventListener('click', () => {
+    document.getElementById('chatSidebar').classList.toggle('sidebar-open');
+});
+
+loadDashboardStats();
+</script>
+{% endblock %}

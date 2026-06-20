@@ -1,0 +1,1 @@
+from app.services.gemini_service import get_gemini_response

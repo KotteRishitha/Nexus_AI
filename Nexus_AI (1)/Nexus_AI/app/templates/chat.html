@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Chat — Nexus AI{% endblock %}
+
+{% block body %}
+<div class="chat-layout">
+    <!-- Sidebar -->
+    <aside class="chat-sidebar" id="chatSidebar">
+        <div class="sidebar-header">
+            <a href="/" class="sidebar-brand">
+                <i class="fa-solid fa-hexagon-nodes"></i>
+                <span>Nexus<strong>AI</strong></span>
+            </a>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <i class="fa-solid fa-plus"></i>
+            <span>New Chat</span>
+        </button>
+
+        <div class="sidebar-nav">
+            <a href="/" class="sidebar-nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="/chat/" class="sidebar-nav-item active">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>Chat</span>
+            </a>
+            <a href="/dashboard/" class="sidebar-nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section-label">Recent Chats</div>
+        <div class="session-list" id="sessionList">
+            {% for session in sessions %}
+            <div class="session-item" data-session-id="{{ session.id }}">
+                <i class="fa-regular fa-message"></i>
+                <span class="session-title">{{ session.title }}</span>
+                <button class="session-delete" data-session-id="{{ session.id }}">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+            {% endfor %}
+            {% if not sessions %}
+            <div class="no-sessions">No chats yet. Start a conversation!</div>
+            {% endif %}
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar-sm">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <span>Career Explorer</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main" id="chatMain">
+        <!-- Chat Header -->
+        <header class="chat-header">
+            <button class="mobile-sidebar-btn" id="mobileSidebarBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="chat-header-info">
+                <div class="ai-status-dot"></div>
+                <span>Nexus AI</span>
+                <span class="status-text">Online</span>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" onclick="clearChat()" title="Clear chat">
+                    <i class="fa-solid fa-broom"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Messages Area -->
+        <div class="messages-area" id="messagesArea">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="ai-avatar-large">
+                    <i class="fa-solid fa-hexagon-nodes"></i>
+                    <div class="avatar-ring"></div>
+                </div>
+                <h2>Hello, I'm <span class="text-gradient">Nexus AI</span></h2>
+                <p>Your intelligent career advisor. Ask me anything about career paths, skills, certifications, or learning resources.</p>
+
+                <div class="suggested-prompts">
+                    <p class="prompts-label">Try asking:</p>
+                    <div class="prompts-grid">
+                        <button class="prompt-chip" onclick="usePrompt(this)">
+                            <i class="fa-solid fa-chart-bar me-2"></i>
+                            Suggest skills for Data Analyst
+                        </button>
+                        <button class="prompt-chip" onclick="usePrompt(this)">
+                            <i class="fa-solid fa-robot me-2"></i>
+                            Career roadmap for AI Engineer
+                        </button>
+                        <button class="prompt-chip" onclick="usePrompt(this)">
+                            <i class="fa-solid fa-certificate me-2"></i>
+                            Best certifications for Python
+                        </button>
+                        <button class="prompt-chip" onclick="usePrompt(this)">
+                            <i class="fa-solid fa-briefcase me-2"></i>
+                            How to become a Full Stack Developer
+                        </button>
+                        <button class="prompt-chip" onclick="usePrompt(this)">
+                            <i class="fa-solid fa-cloud me-2"></i>
+                            Top cloud computing careers 2024
+                        </button>
+                        <button class="prompt-chip" onclick="usePrompt(this)">
+                            <i class="fa-solid fa-shield-halved me-2"></i>
+                            Cybersecurity career path guide
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages will be appended here -->
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-container">
+                <div id="errorAlert" class="error-alert" style="display:none;"></div>
+                <div class="input-box">
+                    <textarea
+                        id="messageInput"
+                        placeholder="Ask about careers, skills, certifications..."
+                        rows="1"
+                        maxlength="2000"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p class="input-disclaimer">
+                    <i class="fa-solid fa-circle-info me-1"></i>
+                    Nexus AI may make mistakes. Verify important career decisions independently.
+                </p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

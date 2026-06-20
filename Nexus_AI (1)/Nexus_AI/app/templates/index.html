@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Nexus AI — Your AI Career Advisor{% endblock %}
+
+{% block body %}
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg nexus-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <div class="brand-logo">
+                <span class="brand-icon"><i class="fa-solid fa-hexagon-nodes"></i></span>
+                <span class="brand-text">Nexus<span class="brand-accent">AI</span></span>
+            </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <i class="fa-solid fa-bars" style="color:#a78bfa"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/dashboard/">Dashboard</a></li>
+                <li class="nav-item">
+                    <a class="btn btn-nexus-primary ms-2" href="/chat/">
+                        <i class="fa-solid fa-comment-dots me-2"></i>Start Chatting
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-6">
+                <div class="hero-badge mb-4">
+                    <span class="badge-dot"></span>
+                    <span>AI-Powered Career Intelligence</span>
+                </div>
+                <h1 class="hero-title">
+                    Navigate Your
+                    <span class="hero-gradient-text">Career</span>
+                    With AI Precision
+                </h1>
+                <p class="hero-subtitle">
+                    Nexus AI is your intelligent career advisor — providing personalized roadmaps, skill recommendations, and learning paths powered by Gemini AI.
+                </p>
+                <div class="hero-actions mt-5">
+                    <a href="/chat/" class="btn btn-nexus-primary btn-lg me-3">
+                        <i class="fa-solid fa-rocket me-2"></i>Launch Advisor
+                    </a>
+                    <a href="/dashboard/" class="btn btn-nexus-ghost btn-lg">
+                        <i class="fa-solid fa-chart-line me-2"></i>Dashboard
+                    </a>
+                </div>
+                <div class="hero-stats mt-5">
+                    <div class="hero-stat">
+                        <span class="stat-num">500+</span>
+                        <span class="stat-label">Career Paths</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-num">AI</span>
+                        <span class="stat-label">Powered Advice</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-num">24/7</span>
+                        <span class="stat-label">Availability</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+                <div class="hero-visual">
+                    <div class="chat-preview-card">
+                        <div class="preview-header">
+                            <div class="preview-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="preview-title">Nexus AI Chat</span>
+                        </div>
+                        <div class="preview-messages">
+                            <div class="preview-msg user-msg">
+                                <span>What skills do I need for AI Engineer?</span>
+                            </div>
+                            <div class="preview-msg ai-msg">
+                                <div class="preview-avatar">
+                                    <i class="fa-solid fa-hexagon-nodes"></i>
+                                </div>
+                                <div class="preview-text">
+                                    <p>To become an AI Engineer, focus on:</p>
+                                    <ul>
+                                        <li>🐍 Python & ML Libraries</li>
+                                        <li>🧠 Deep Learning & NLP</li>
+                                        <li>☁️ Cloud Platforms (AWS/GCP)</li>
+                                        <li>📊 Data Engineering</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="preview-typing">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-card card-1">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Career Roadmaps</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fa-solid fa-certificate"></i>
+                        <span>Certifications</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Skill Tracker</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <p class="section-tag">Why Nexus AI</p>
+            <h2 class="section-title">Everything You Need to <br><span class="text-gradient">Advance Your Career</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h4>Career Roadmaps</h4>
+                    <p>Get detailed step-by-step career paths tailored to your goals and current skill level.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon purple">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h4>Skill Discovery</h4>
+                    <p>Identify the exact skills you need to learn based on your target role and industry.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon blue">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h4>Learning Plans</h4>
+                    <p>Receive curated course recommendations, certifications, and self-study resources.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon green">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h4>24/7 AI Chat</h4>
+                    <p>Ask any career question anytime and get thoughtful, personalized AI responses.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="cta-card text-center">
+            <div class="cta-glow"></div>
+            <h2>Ready to Shape Your Future?</h2>
+            <p>Start a conversation with Nexus AI and get personalized career guidance in seconds.</p>
+            <a href="/chat/" class="btn btn-nexus-primary btn-lg mt-3">
+                <i class="fa-solid fa-comment-dots me-2"></i>Start Free Conversation
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="nexus-footer py-4">
+    <div class="container text-center">
+        <div class="footer-brand mb-2">
+            <i class="fa-solid fa-hexagon-nodes me-2" style="color:#a78bfa"></i>
+            <span>Nexus<strong>AI</strong></span>
+        </div>
+        <p class="footer-copy">Built with Flask & Gemini AI · Your Intelligent Career Advisor</p>
+    </div>
+</footer>
+{% endblock %}
